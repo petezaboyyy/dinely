@@ -8,6 +8,8 @@ Original repository by [Eakkapoom-Name](https://github.com/Eakkapoom-Name). This
 
 ## My part (Jakkarin Haisok)
 
+- Python endpoint that generates a QR code per table, and the Vue table-opening page that links customers to that table's menu
+- Google Sign-In and role-based access for admin, kitchen and cashier pages
 - Backend application configuration
 - Authentication request/response schemas
 - Password hashing with bcrypt
