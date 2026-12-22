@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+}
+
+aside {
+  will-change: transform;
+}
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Material icon sizing */
+.material-icons-round { font-size: inherit; }
+
+/* Animation */
+.fade-enter-active, .fade-leave-active { transition: opacity 0.2s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.slide-up-enter-active, .slide-up-leave-active { transition: all 0.3s ease; }
+.slide-up-enter-from { transform: translateY(100%); opacity: 0; }
+.slide-up-leave-to { transform: translateY(100%); opacity: 0; }
+
+/* Toggle switch */
+.toggle-switch {
+    @apply relative inline-flex h-7 w-12 items-center rounded-full transition-colors duration-200 cursor-pointer;
+}
+
+/* Toggle switch */
+.toggle-switch .toggle-dot {
+    @apply inline-block h-5 w-5 transform rounded-full bg-white transition-transform duration-200 shadow;
+}
+
+/* default image */
+@layer utilities {
+    .bg-default{
+        background-image: url('./assets/default_img.png'); /* bg */
+    }   
+}
+
+@layer components {
+    .menu-card {
+        /* Plain gray while the photo loads. Cards are only used for items
+           that have a photo, so the "No Image" artwork only ever showed
+           through during loading and read as a missing picture. */
+        @apply relative rounded-2xl overflow-hidden aspect-square mb-2 shadow-md transition-shadow duration-300 hover:shadow-lg bg-gray-100;
+    }
+
+    .menu-image {
+        @apply w-full h-full bg-cover bg-center transition-transform duration-300 group-hover:scale-105;
+    }
+
+    .text-with-shadow {
+        @apply drop-shadow-md text-black;
+    }
+}
+
+/* Staff side: the customer look (grey page, white rounded cards, pill chips,
+   bold titles, buttons that press in) in the staff orange. */
+@layer components {
+    .staff-page { @apply min-h-screen bg-staff-surface; }
+    .staff-card { @apply bg-white rounded-2xl shadow-sm border border-gray-100; }
+    .staff-title { @apply text-2xl font-bold text-gray-900; }
+    .staff-subtitle { @apply text-sm text-gray-500; }
+    .staff-chip {
+        @apply px-5 py-1.5 rounded-full whitespace-nowrap text-sm font-medium text-gray-600
+               transition-all duration-200 active:scale-90 hover:bg-white;
+    }
+    .staff-chip-active { @apply bg-staff-primary text-white shadow-md shadow-staff-primary/30 hover:bg-staff-primary; }
+    .staff-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-staff-primary px-5 py-2.5 text-sm font-bold
+               text-white shadow-md shadow-staff-primary/30 transition-all active:scale-95 hover:bg-staff-dark
+               disabled:opacity-50 disabled:active:scale-100;
+    }
+    .staff-btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-gray-700
+               shadow-sm border border-gray-100 transition-all active:scale-95 hover:bg-gray-50 disabled:opacity-50;
+    }
+    .staff-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-500 px-5 py-2.5 text-sm font-bold text-white
+               shadow-md shadow-red-500/30 transition-all active:scale-95 hover:bg-red-600 disabled:opacity-50;
+    }
+    .staff-icon-btn {
+        @apply w-10 h-10 shrink-0 rounded-full bg-white shadow-md flex items-center justify-center text-staff-primary
+               transition-transform active:scale-90 hover:bg-orange-50;
+    }
+    .staff-input {
+        @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400
+               focus:border-staff-primary focus:outline-none focus:ring-2 focus:ring-staff-primary/20 transition;
+    }
+    .staff-label { @apply text-sm font-semibold text-gray-700; }
+    .staff-modal { @apply bg-white rounded-[2rem] shadow-2xl; }
+    .staff-spinner { @apply animate-spin rounded-full h-8 w-8 border-b-2 border-staff-primary; }
+}
+
+
+/* Loading skeletons: grey placeholders in the loaded layout, with a lighter
+   band sweeping across them. The background is twice the element's width and
+   slides from 200% to -200%, so the light middle crosses it every cycle.
+   The app has no dark mode, so one pair of colours covers every page. */
+:root {
+    --skeleton-base: #e5e7eb;      /* gray-200, a step darker than the white cards */
+    --skeleton-highlight: #f3f4f6; /* gray-100 */
+}
+/* In the components layer, so Tailwind utilities (h-5, w-10, rounded-full ...)
+   placed on a skeleton override these defaults. */
+@layer components {
+    .skeleton-line,
+    .skeleton-block {
+        display: block;
+        background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-highlight) 50%, var(--skeleton-base) 75%);
+        background-size: 200% 100%;
+        animation: skeleton-shimmer 1.4s ease-in-out infinite;
+        pointer-events: none;
+    }
+    /* A text line: give it a width, and a height near the text's line height. */
+    .skeleton-line {
+        height: 0.75rem;
+        border-radius: 9999px;
+    }
+    /* An image or thumbnail: sized by the container, like the real image. */
+    .skeleton-block {
+        width: 100%;
+        height: 100%;
+        border-radius: 0.75rem;
+    }
+}
+@keyframes skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-line,
+    .skeleton-block { animation: none !important; }
+}

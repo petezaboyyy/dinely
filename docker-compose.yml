@@ -1,0 +1,33 @@
+name: "fast-vue1"
+services:
+  fastapi:
+    build: fastapi
+    ports:
+      - "56733:8080" # Expose for host machine access
+    volumes:
+      - ./fastapi:/fastapi_app
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes:
+      - './frontend:/app'
+    ports:
+      - '8080:8080'
+    depends_on:
+      - fastapi
+    # Only what start_vue.sh and Vite read. env_file would hand this container
+    # every backend secret, and npm install runs dependency lifecycle scripts
+    # with that environment. Compose fills these from .env by interpolation.
+    environment:
+      APP_ENV: ${APP_ENV}
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL}

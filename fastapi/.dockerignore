@@ -1,0 +1,24 @@
+# Docker reads .dockerignore from the build context root, and docker-compose.yml
+# builds this image from fastapi/, so these rules have to live here. A root-level
+# file governs no build in this repository.
+
+# Secrets never enter the image, even if one is added under this directory.
+.env
+.env.*
+
+# Local virtualenvs and caches.
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.mypy_cache
+
+# Editor and OS noise.
+.vscode
+.idea
+.DS_Store
+*.log
+*.swp
